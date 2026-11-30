@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# clips are downloaded, never committed (see usecases/*/SOURCES.md)
+media/
+*.mp4
+*.mov
+*.mkv
+*.avi
+# run outputs stay local
+/runs/
+/logs/

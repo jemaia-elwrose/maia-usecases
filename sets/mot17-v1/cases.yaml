@@ -1,0 +1,22 @@
+# entry-exit scored on MOT17: the true crossings come from MOT17's labelled tracks, run
+# through the same rule, so any line can be scored. Only the static-camera sequences: a
+# counting line has to stay put. Frames: scripts/get-mot17.sh (not committed; licence in
+# SOURCES.md). Lines: checked with `maia-usecases eval ... --lines` (busiest lines first).
+usecase: entry-exit
+root: ../../media/MOT17/train
+tolerance_s: 1.5
+min_visibility: 0.3   # misses of people less visible than this are reported apart
+cases:
+  - id: mot17-02
+    source: MOT17-02-FRCNN
+    note: a square, people walking across; many far away or behind others
+    lines: [{id: door, a: [0.5, 0.0], b: [0.5, 1.0], inside: [1.0, 0.5]}]
+  - id: mot17-04
+    source: MOT17-04-FRCNN
+    note: a busy street from above, night; the line is mid-frame, below the group that stands
+      at the top left (a counting line goes where people walk through, not where they stand)
+    lines: [{id: door, a: [0.0, 0.5], b: [1.0, 0.5], inside: [0.5, 1.0]}]
+  - id: mot17-09
+    source: MOT17-09-FRCNN
+    note: a shopping street at eye level; the line runs through a shop entrance
+    lines: [{id: door, a: [0.7, 0.0], b: [0.7, 1.0], inside: [1.0, 0.5]}]

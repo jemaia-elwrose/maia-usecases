@@ -1,0 +1,33 @@
+id: entry-exit
+version: 1
+title: Entry/exit counting
+description: >
+  Counts people crossing a line in each direction: through a door, a gate, a shop entrance.
+  Each person counts once per crossing; standing on the line or stepping back and forth
+  does not add counts. The line is set per camera (--scene).
+
+fps: 10
+
+# detector and tracker settings chosen on mot17-v1 (sets/mot17-v1/RESULTS.md): a lower
+# detection threshold and a longer memory keep people tracked through crowds and occlusion
+detector:
+  service: rfdetr
+  conf: 0.25
+  classes: [person]
+
+tracker:
+  activation: 0.4
+  lost_s: 3
+  anchor: bottom   # the feet cross the line, not the head
+
+lines:
+  # a horizontal line across the middle; people moving down the frame count as "in"
+  - id: door
+    a: [0.05, 0.55]
+    b: [0.95, 0.55]
+    inside: [0.5, 0.9]
+
+rules:
+  - id: door
+    type: line_count
+    line: door

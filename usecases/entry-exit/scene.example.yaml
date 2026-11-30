@@ -1,0 +1,6 @@
+# This camera's line, overriding the one in usecase.yaml (same id).
+lines:
+  - id: door
+    a: [0.10, 0.62]
+    b: [0.90, 0.58]
+    inside: [0.5, 0.9]

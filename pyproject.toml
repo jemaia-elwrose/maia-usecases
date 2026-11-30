@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "maia-usecases"
+dynamic = ["version"]
+description = "Video analytics use cases on one engine: detector, tracker and rules in a YAML file; annotated clips, events and scores out; live on maia-gateway, verified by maia-vlm."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Jema" }]
+keywords = ["video-analytics", "computer-vision", "tracking", "line-crossing", "rf-detr", "bytetrack"]
+dependencies = [
+    "numpy>=1.24",
+    "pydantic>=2.7",
+    "pyyaml>=6",
+    "av>=12",                       # reads clips, writes the annotated clip (H.264)
+    "opencv-python>=4.8",           # drawing (trackers needs the full opencv-python anyway)
+    "supervision>=0.26",            # MIT: detections container
+    # Apache-2.0: ByteTrack. Below 2.7: 2.7 needs pyDeprecate>=0.12, RF-DETR (maia-infer) <0.10
+    "trackers>=2.6,<2.7",
+    "maia-infer @ git+https://github.com/jemaia-elwrose/maia-infer@v0.5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff==0.17.5"]
+
+[project.scripts]
+maia-usecases = "maia_usecases.cli:main"
+
+[tool.hatch.version]
+path = "src/maia_usecases/__init__.py"  # the one place the version is written
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/maia_usecases"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"usecases" = "maia_usecases/builtin_usecases"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B904"]
